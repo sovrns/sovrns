@@ -511,5 +511,86 @@ setTimeout(function(){$('#ld').classList.add('off')},Math.max(4000,LDT+1500));
 })();
 (function(){var c=document.getElementById('cine');if(!c)return;if(!('IntersectionObserver' in window)){c.classList.add('in');return}var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){c.classList.add('in');io.disconnect()}})},{threshold:.35});io.observe(c)})();
 </script>
+<!-- PREVIEW ONLY: small interaction touches, not part of the live site -->
+<style id="lu-css">
+.r{display:inline-block;overflow:hidden;position:relative;vertical-align:bottom;line-height:1.25}
+.r>i{display:block;font-style:normal;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.r>i+i{position:absolute;left:0;top:100%}
+a:hover>.r>i,button:hover>.r>i,.btn:hover .r>i{transform:translateY(-100%)}
+.lu-badge{position:absolute;right:clamp(5.5rem,11vw,10rem);bottom:clamp(5rem,14vh,9rem);width:132px;height:132px;z-index:6;display:grid;place-items:center;color:var(--ink);text-decoration:none;transition:transform .25s}
+.lu-badge svg{position:absolute;inset:0;animation:luspin 16s linear infinite}
+.lu-badge b{width:58px;height:58px;border-radius:50%;background:var(--g);color:#061006;display:grid;place-items:center;font-size:1.5rem;transition:transform .35s}
+.lu-badge:hover b{transform:scale(1.18) rotate(45deg)}
+@keyframes luspin{to{transform:rotate(360deg)}}
+.lu-cue{position:absolute;left:50%;bottom:1.2rem;translate:-50% 0;z-index:6;font-size:.68rem;letter-spacing:.3em;color:var(--mut);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.5rem;pointer-events:none}
+.lu-cue:after{content:"";width:1px;height:36px;background:linear-gradient(var(--g),transparent);animation:ludr 1.7s infinite}
+@keyframes ludr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.lu-mq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:.9rem 0;background:rgba(5,7,6,.6)}
+.lu-mq div{display:inline-block;animation:lumq 30s linear infinite;font:400 clamp(1.4rem,3.6vw,2.6rem) Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.lu-mq span{margin:0 1.6rem;-webkit-text-stroke:1.2px var(--g);color:transparent}.lu-mq span:nth-child(3n){color:var(--g);-webkit-text-stroke:0}
+@keyframes lumq{to{transform:translateX(-50%)}}
+#play{position:relative;padding:5rem 0 0;overflow:hidden;border-top:1px solid var(--line)}
+#play .wrap{position:relative;z-index:2;pointer-events:none}
+#play h2{font-size:clamp(3rem,10vw,8.5rem);line-height:.92}
+#play p{color:var(--mut);margin:1rem 0 1.4rem;max-width:26rem}
+#play .btn{pointer-events:auto}
+#lucv{display:block;width:100%;height:440px;margin-top:-70px;touch-action:none;cursor:grab}
+#lucv.dg{cursor:grabbing}
+@media(max-width:700px){.lu-badge{width:96px;height:96px;bottom:5.5rem}.lu-badge b{width:42px;height:42px;font-size:1.1rem}#lucv{height:360px}}
+@media(prefers-reduced-motion:reduce){.lu-badge svg,.lu-mq div,.lu-cue:after{animation:none}}
+</style>
+<script id="lu-js">
+(function(){
+ /* 1. rolling text on nav links and plain-text buttons */
+ function roll(el){if(el.children.length||!el.textContent.trim())return;var t=el.textContent;el.innerHTML='<span class="r"><i>'+t+'</i><i>'+t+'</i></span>'}
+ [].forEach.call(document.querySelectorAll('nav a,.btn,footer a'),roll);
+ /* 2. magnetic buttons */
+ var mags=[].slice.call(document.querySelectorAll('.btn,.lu-badge'));
+ document.addEventListener('mousemove',function(e){mags.forEach(function(b){var r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),R=Math.max(r.width,r.height)*.9;
+  b.style.translate=d<R?(dx*.22)+'px '+(dy*.3)+'px':''})});
+ /* 3. hero badge + scroll cue */
+ var hero=document.querySelector('.hero');
+ if(hero){if(getComputedStyle(hero).position==='static')hero.style.position='relative';
+  var t='BOOK FREE CONSULTATION • BOOK FREE CONSULTATION • ';
+  var a=document.createElement('a');a.className='lu-badge';a.href='#contact';a.setAttribute('aria-label','Book a free consultation');
+  a.innerHTML='<svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="lup" d="M66 66m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><text font-size="11" letter-spacing="2.2" fill="currentColor" font-weight="700"><textPath href="#lup">'+t+'</textPath></text></svg><b>↗</b>';
+  hero.appendChild(a);var c=document.createElement('div');c.className='lu-cue';c.textContent='Scroll';hero.appendChild(c);
+  /* 4. marquee band right under hero */
+  var m=document.createElement('div');m.className='lu-mq';m.setAttribute('aria-hidden','true');
+  var w=['Train','Transform','Repeat','Sovrns','Lift','Eat','Recover'],h='';for(var i=0;i<4;i++)h+=w.map(function(x){return '<span>'+x+'</span>'}).join('');
+  m.innerHTML='<div>'+h+'</div>';hero.parentNode.insertBefore(m,hero.nextSibling)}
+ /* 5. playful physics section above the footer */
+ var ft=document.querySelector('footer');
+ if(ft){var s=document.createElement('section');s.id='play';
+  s.innerHTML='<div class="wrap"><h2>Let\'s <span style="color:var(--g)">train.</span></h2><p>Grab the balls and throw them around. Then book your free consultation.</p><a class="btn" href="#contact">Book free consultation</a></div><canvas id="lucv" aria-hidden="true"></canvas>';
+  ft.parentNode.insertBefore(s,ft);roll(s.querySelector('.btn'));mags.push(s.querySelector('.btn'));
+  var cv=document.getElementById('lucv'),cx=cv.getContext('2d'),W=0,Hh=0,D=Math.min(2,devicePixelRatio||1),balls=[],drag=null,mp={x:-999,y:-999,px:0,py:0},vis=false;
+  function size(){W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*D;cv.height=Hh*D;cx.setTransform(D,0,0,D,0,0)}
+  size();addEventListener('resize',size);
+  var cols=['#a6ff2e','#a6ff2e','#f2f5ee','#1d241d','#0c110c','#7fd11f'];
+  for(var i=0;i<18;i++){var r=i<3?52:(18+Math.random()*26);balls.push({x:Math.random()*Math.max(300,W),y:-Math.random()*400-40,vx:(Math.random()-.5)*3,vy:0,r:r,c:cols[i%cols.length]})}
+  function pos(e){var b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}}
+  cv.addEventListener('pointerdown',function(e){var p=pos(e);for(var i=balls.length-1;i>=0;i--){var b=balls[i];if(Math.hypot(p.x-b.x,p.y-b.y)<b.r){drag=b;cv.setPointerCapture(e.pointerId);cv.classList.add('dg');break}}});
+  cv.addEventListener('pointermove',function(e){var p=pos(e);mp.px=mp.x;mp.py=mp.y;mp.x=p.x;mp.y=p.y;if(drag){drag.vx=(p.x-drag.x)*.5;drag.vy=(p.y-drag.y)*.5;drag.x=p.x;drag.y=p.y}});
+  addEventListener('pointerup',function(){drag=null;cv.classList.remove('dg')});
+  cv.addEventListener('pointerleave',function(){mp.x=-999});
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)loop()},{threshold:.05}).observe(cv);
+  var running=false;
+  function loop(){if(running)return;running=true;(function f(){if(!vis){running=false;return}
+   cx.clearRect(0,0,W,Hh);
+   balls.forEach(function(b){if(b===drag)return;b.vy+=.45;b.vx*=.995;b.x+=b.vx;b.y+=b.vy;
+    var dx=b.x-mp.x,dy=b.y-mp.y,d=Math.hypot(dx,dy);if(d<b.r+40&&d>0){var k=(b.r+40-d)*.06;b.vx+=dx/d*k;b.vy+=dy/d*k}
+    if(b.y+b.r>Hh){b.y=Hh-b.r;b.vy*=-.62;b.vx*=.96;if(Math.abs(b.vy)<.8)b.vy=0}
+    if(b.x-b.r<0){b.x=b.r;b.vx*=-.7}if(b.x+b.r>W){b.x=W-b.r;b.vx*=-.7}});
+   for(var i=0;i<balls.length;i++)for(var j=i+1;j<balls.length;j++){var a=balls[i],b=balls[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),m=a.r+b.r;
+    if(d<m&&d>0){var o=(m-d)/2,nx=dx/d,ny=dy/d;if(a!==drag){a.x-=nx*o;a.y-=ny*o}if(b!==drag){b.x+=nx*o;b.y+=ny*o}
+     var rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){var im=rv*.85;if(a!==drag){a.vx+=nx*im;a.vy+=ny*im}if(b!==drag){b.vx-=nx*im;b.vy-=ny*im}}}}
+   balls.forEach(function(b){cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.283);cx.fillStyle=b.c;cx.fill();if(b.c==='#1d241d'||b.c==='#0c110c'){cx.strokeStyle='#a6ff2e';cx.lineWidth=1.5;cx.stroke()}
+    cx.beginPath();cx.arc(b.x-b.r*.3,b.y-b.r*.35,b.r*.22,0,6.283);cx.fillStyle='rgba(255,255,255,.18)';cx.fill()});
+   requestAnimationFrame(f)})()}
+ }
+})();
+</script>
+
 </body>
 </html>
