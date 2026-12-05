@@ -258,6 +258,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   </div>
  </section>
 
+ <section id="free-plans"><div class="wrap">
+<h2 class="rv">Free plans. <em>Cut or bulk.</em></h2>
+<p class="fp-lead">Pick your goal and get a free 3-day-a-week starter plan from Coach Aman. Enter your name and WhatsApp number to download it as a PDF or image.</p>
+<div class="fp-grid">
+<article class="fp-card"><img src="assets/plans/sovrns-cut-plan.png" alt="Cut plan preview" loading="lazy"><div><small>Lose fat, keep muscle</small><h3>Cut plan</h3><p>Level 1 · 3 days a week · 10–12 reps</p><button class="btn" data-plan="cut" type="button">Get the free cut plan</button></div></article>
+<article class="fp-card"><img src="assets/plans/sovrns-bulk-plan.png" alt="Bulk plan preview" loading="lazy"><div><small>Build muscle and strength</small><h3>Bulk plan</h3><p>Level 1 · 3 days a week · 6–10 reps</p><button class="btn" data-plan="bulk" type="button">Get the free bulk plan</button></div></article>
+</div><p class="fp-note">General guidance, not medical advice. Want it built around you, with exact calories and weekly check-ins? <a href="#contact">Book a free consultation.</a></p>
+</div>
+<div class="fp-modal" id="fpm" hidden><form id="fpf" class="fp-box"><button type="button" class="fp-x" id="fpx" aria-label="Close">×</button><h3 id="fpt">Your free plan</h3><p>Enter your details and your download will appear.</p>
+<input name="name" placeholder="Your name" required autocomplete="name"><input name="phone" placeholder="WhatsApp number" required inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}">
+<button class="btn" type="submit">Show my download</button>
+<div id="fpd" hidden><a class="btn" id="fpa" download>Download PDF</a> <a class="btn ghost" id="fpb" download>Download image</a></div></form></div></section>
+
  <section id="workouts">
   <div class="wrap">
    <h2 class="rv">A full week, <em>planned.</em></h2>
@@ -592,5 +605,28 @@ a:hover>.r>i,button:hover>.r>i,.btn:hover .r>i{transform:translateY(-100%)}
 })();
 </script>
 
-</body>
+<style id="fp-css">
+#free-plans{background:var(--bg);padding:6rem 0}#free-plans h2{font-size:clamp(2.4rem,7vw,5.2rem)}#free-plans h2 em{font-style:normal;color:var(--g)}
+.fp-lead{color:var(--mut);max-width:36rem;margin:1rem 0 2.2rem}
+.fp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.fp-card{display:grid;grid-template-columns:160px 1fr;gap:1.2rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.2rem;transition:border-color .25s,transform .25s}
+.fp-card:hover{border-color:var(--g);transform:translateY(-4px)}
+.fp-card img{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+.fp-card small{color:var(--g);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}.fp-card h3{font-size:2.4rem;margin:.3rem 0}.fp-card p{color:var(--mut);margin-bottom:1rem;font-size:.95rem}
+.fp-note{color:var(--mut);margin-top:1.6rem;font-size:.9rem}.fp-note a{color:var(--g);font-weight:700}
+.fp-modal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:1rem}.fp-modal[hidden]{display:none}
+.fp-box{position:relative;width:min(420px,100%);background:var(--card);border:1px solid var(--g);border-radius:22px;padding:1.8rem;display:grid;gap:.8rem}
+.fp-box h3{font-size:2rem}.fp-box p{color:var(--mut);font-size:.95rem}
+.fp-box input{font:inherit;padding:.9rem 1rem;border-radius:12px;border:1px solid var(--line);background:#050706;color:var(--ink)}.fp-box input:focus{outline:2px solid var(--g)}
+.fp-x{position:absolute;right:.8rem;top:.4rem;font-size:1.8rem;color:var(--mut);background:none;border:0;cursor:pointer}
+#fpd{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}#fpd[hidden]{display:none}
+@media(max-width:860px){.fp-grid{grid-template-columns:1fr}.fp-card{grid-template-columns:110px 1fr}.fp-card h3{font-size:1.9rem}}
+</style><script id="fp-js">(function(){var F={cut:{pdf:"assets/plans/sovrns-cut-plan.pdf",png:"assets/plans/sovrns-cut-plan.png",f:"sovrns-cut-plan"},bulk:{pdf:"assets/plans/sovrns-bulk-plan.pdf",png:"assets/plans/sovrns-bulk-plan.png",f:"sovrns-bulk-plan"}},m=document.getElementById('fpm'),f=document.getElementById('fpf'),cur;document.body.appendChild(m);
+function open(k){cur=k;document.getElementById('fpt').textContent='Free '+k+' plan';document.getElementById('fpd').hidden=true;m.hidden=false;f.querySelector('input').focus()}
+document.querySelectorAll('[data-plan]').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.plan)})});
+document.getElementById('fpx').onclick=function(){m.hidden=true};m.addEventListener('click',function(e){if(e.target===m)m.hidden=true});
+f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),p=F[cur],pl={_subject:'Free '+cur+' plan download',name:d.get('name'),phone:d.get('phone'),plan:cur,_captcha:'false'};
+ try{fetch('https://formsubmit.co/ajax/amanpanika7067@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(pl)}).catch(function(){})}catch(x){}
+ try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'free-plan-'+cur,title:'Free '+cur+' plan',event:true})}catch(x){}
+ var a=document.getElementById('fpa'),b=document.getElementById('fpb');a.href=p.pdf;a.download=p.f+'.pdf';b.href=p.png;b.download=p.f+'.png';document.getElementById('fpd').hidden=false})})();</script></body>
 </html>
