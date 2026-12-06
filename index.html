@@ -260,16 +260,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
  <section id="free-plans"><div class="wrap">
 <h2 class="rv">Free plans. <em>Cut or bulk.</em></h2>
-<p class="fp-lead">Pick your goal and get a free 3-day-a-week starter plan from Coach Aman. Enter your name and WhatsApp number to download it as a PDF or image.</p>
+<p class="fp-lead">Pick your goal and get a free 3-day-a-week starter plan from Coach Aman. Enter your name and Instagram username to download it as a PDF or image.</p>
 <div class="fp-grid">
 <article class="fp-card"><img src="assets/plans/sovrns-cut-plan.png" alt="Cut plan preview" loading="lazy"><div><small>Fat loss · Superset style</small><h3>Cut plan</h3><p>Beginner · 3 full-body days · 12–15 reps</p><button class="btn" data-plan="cut" type="button">Get the free cut plan</button></div></article>
 <article class="fp-card"><img src="assets/plans/sovrns-bulk-plan.png" alt="Bulk plan preview" loading="lazy"><div><small>Muscle gain · Heavy lifting</small><h3>Bulk plan</h3><p>Beginner · Lower / Upper / Full · 6–10 reps</p><button class="btn" data-plan="bulk" type="button">Get the free bulk plan</button></div></article>
 </div><p class="fp-note">General guidance, not medical advice. Want it built around you, with exact calories and weekly check-ins? <a href="#contact">Book a free consultation.</a></p>
 </div>
-<div class="fp-modal" id="fpm" hidden><form id="fpf" class="fp-box"><button type="button" class="fp-x" id="fpx" aria-label="Close">×</button><h3 id="fpt">Your free plan</h3><p>Enter your details and your download will appear.</p>
-<input name="name" placeholder="Your name" required autocomplete="name"><input name="phone" placeholder="WhatsApp number" required inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}">
+<div class="fp-modal" id="fpm" hidden><form id="fpf" class="fp-box"><button type="button" class="fp-x" id="fpx" aria-label="Close">×</button><h3 id="fpt">Your free plan</h3><p>Enter your name and Instagram username and your download will appear.</p>
+<input name="name" placeholder="Your name" required autocomplete="name"><input name="ig" placeholder="Instagram username (e.g. _amanpanika)" required autocapitalize="none" autocomplete="off" spellcheck="false" pattern="@?[A-Za-z0-9._]{1,30}" title="Letters, numbers, dots and underscores only. Up to 30 characters.">
 <button class="btn" type="submit">Show my download</button>
-<div id="fpd" hidden><a class="btn" id="fpa" download>Download PDF</a> <a class="btn ghost" id="fpb" download>Download image</a></div></form></div></section>
+<div id="fpd" hidden><a class="btn" id="fpa" download>Download PDF</a> <a class="btn ghost" id="fpb" download>Download image</a><div class="fp-dm"><b>Want the full nutrition and diet guide plus a free 15-min session with Coach Aman?</b><span>Send the word <strong>RESILIENT</strong> to @_amanpanika on Instagram. Limited slots every week.</span><a class="btn" href="https://ig.me/m/_amanpanika" target="_blank" rel="noopener">Open Instagram DM</a> <button type="button" class="btn ghost" id="fpc">Copy the word</button></div></div></form></div></section>
 
  <section id="workouts">
   <div class="wrap">
@@ -615,18 +615,19 @@ a:hover>.r>i,button:hover>.r>i,.btn:hover .r>i{transform:translateY(-100%)}
 .fp-card small{color:var(--g);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}.fp-card h3{font-size:2.4rem;margin:.3rem 0}.fp-card p{color:var(--mut);margin-bottom:1rem;font-size:.95rem}
 .fp-note{color:var(--mut);margin-top:1.6rem;font-size:.9rem}.fp-note a{color:var(--g);font-weight:700}
 .fp-modal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:1rem}.fp-modal[hidden]{display:none}
-.fp-box{position:relative;width:min(420px,100%);background:var(--card);border:1px solid var(--g);border-radius:22px;padding:1.8rem;display:grid;gap:.8rem}
+.fp-box{max-height:92vh;overflow:auto;position:relative;width:min(420px,100%);background:var(--card);border:1px solid var(--g);border-radius:22px;padding:1.8rem;display:grid;gap:.8rem}
 .fp-box h3{font-size:2rem}.fp-box p{color:var(--mut);font-size:.95rem}
 .fp-box input{font:inherit;padding:.9rem 1rem;border-radius:12px;border:1px solid var(--line);background:#050706;color:var(--ink)}.fp-box input:focus{outline:2px solid var(--g)}
 .fp-x{position:absolute;right:.8rem;top:.4rem;font-size:1.8rem;color:var(--mut);background:none;border:0;cursor:pointer}
-#fpd{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}#fpd[hidden]{display:none}
+#fpd .fp-dm{flex-basis:100%;display:grid;gap:.6rem;border:1px dashed var(--g);border-radius:14px;padding:1rem;margin-top:.4rem}.fp-dm>span{color:var(--mut);font-size:.9rem}.fp-dm strong{color:var(--g)}.fp-dm .btn{justify-self:start}.fp-dm a.btn{color:#050706!important;opacity:1!important}#fpd{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}#fpd[hidden]{display:none}
 @media(max-width:860px){.fp-grid{grid-template-columns:1fr}.fp-card{grid-template-columns:110px 1fr}.fp-card h3{font-size:1.9rem}}
 </style><script id="fp-js">(function(){var F={cut:{pdf:"assets/plans/sovrns-cut-plan.pdf",png:"assets/plans/sovrns-cut-plan.png",f:"sovrns-cut-plan"},bulk:{pdf:"assets/plans/sovrns-bulk-plan.pdf",png:"assets/plans/sovrns-bulk-plan.png",f:"sovrns-bulk-plan"}},m=document.getElementById('fpm'),f=document.getElementById('fpf'),cur;document.body.appendChild(m);
 function open(k){cur=k;document.getElementById('fpt').textContent='Free '+k+' plan';document.getElementById('fpd').hidden=true;m.hidden=false;f.querySelector('input').focus()}
 document.querySelectorAll('[data-plan]').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.plan)})});
 document.getElementById('fpx').onclick=function(){m.hidden=true};m.addEventListener('click',function(e){if(e.target===m)m.hidden=true});
-f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),p=F[cur],pl={_subject:'Free '+cur+' plan download',name:d.get('name'),phone:d.get('phone'),plan:cur,_captcha:'false'};
+f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),p=F[cur],pl={_subject:'Free '+cur+' plan download',name:d.get('name'),instagram:String(d.get('ig')).replace(/^@/,'').trim(),profile:'https://instagram.com/'+String(d.get('ig')).replace(/^@/,'').trim(),plan:cur,_captcha:'false'};
  try{fetch('https://formsubmit.co/ajax/amanpanika7067@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(pl)}).catch(function(){})}catch(x){}
  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'free-plan-'+cur,title:'Free '+cur+' plan',event:true})}catch(x){}
- var a=document.getElementById('fpa'),b=document.getElementById('fpb');a.href=p.pdf;a.download=p.f+'.pdf';b.href=p.png;b.download=p.f+'.png';document.getElementById('fpd').hidden=false})})();</script></body>
+ var a=document.getElementById('fpa'),b=document.getElementById('fpb');a.href=p.pdf;a.download=p.f+'.pdf';b.href=p.png;b.download=p.f+'.png';document.getElementById('fpd').hidden=false});
+document.getElementById('fpc').addEventListener('click',function(){var b=this;try{navigator.clipboard.writeText('RESILIENT');b.textContent='Copied'}catch(x){b.textContent='RESILIENT'}})})();</script></body>
 </html>
